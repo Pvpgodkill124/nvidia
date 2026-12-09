@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="emerald" data-mode="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d1117" />
+  <meta name="theme-color" content="#111412" id="theme-color-meta" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>Nvidia Calculator</title>
   <link rel="stylesheet" href="style.css" />
@@ -11,15 +11,42 @@
 <body>
   <main class="app">
     <header class="header">
-      <h1>Calculator</h1>
+      <div class="brand">
+        <h1>Calculator</h1>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="Appearance and sound controls">
+        <div class="palette-picker" role="group" aria-label="Color theme">
+          <button type="button" class="swatch active" data-palette-btn="emerald" aria-label="Emerald theme" aria-pressed="true"></button>
+          <button type="button" class="swatch" data-palette-btn="ocean" aria-label="Ocean theme" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-palette-btn="lavender" aria-label="Lavender theme" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-palette-btn="terracotta" aria-label="Terracotta theme" aria-pressed="false"></button>
+        </div>
+        <button type="button" id="mode-toggle" class="icon-btn" aria-label="Switch to light mode" aria-pressed="false" title="Toggle light/dark mode">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4.5V2m0 20v-2.5M4.5 12H2m20 0h-2.5M6.34 6.34 4.57 4.57m14.86 14.86-1.77-1.77M17.66 6.34l1.77-1.77M4.57 19.43l1.77-1.77M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.35 15.35A8.5 8.5 0 0 1 8.65 3.65a8.5 8.5 0 1 0 11.7 11.7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" id="sound-toggle" class="icon-btn" aria-label="Mute sound effects" aria-pressed="true" title="Toggle sound effects">
+          <svg class="icon icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Zm4.54 3.46a5 5 0 0 1 0 7.07m2.83-9.9a9 9 0 0 1 0 12.73" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Zm10 4-6 6m0-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
     </header>
+
     <section class="calculator" aria-label="Calculator">
       <div class="display">
         <div id="history" class="history" aria-live="polite"></div>
         <div id="result" class="result" aria-live="polite">0</div>
       </div>
       <div class="keys" id="keys">
-        <button type="button" class="key key-fn" data-action="clear">AC</button>
+        <button type="button" class="key key-clear" data-action="clear">AC</button>
         <button type="button" class="key key-fn" data-action="backspace" aria-label="Backspace">⌫</button>
         <button type="button" class="key key-fn" data-action="percent">%</button>
         <button type="button" class="key key-op" data-operator="/">÷</button>

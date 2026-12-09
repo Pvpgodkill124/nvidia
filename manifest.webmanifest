@@ -1,8 +1,8 @@
 {
-  "name": "Nvidia",
-  "short_name": "Nvidia",
+  "name": "Nvidia Calculator",
+  "short_name": "Calculator",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0d1117",
-  "theme_color": "#0d1117"
+  "background_color": "#111412",
+  "theme_color": "#111412"
 }
