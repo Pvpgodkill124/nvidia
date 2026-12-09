@@ -1,0 +1,139 @@
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --key: #21262d;
+  --key-hover: #30363d;
+  --key-fn: #2d333b;
+  --border: #30363d;
+  --fg: #e6edf3;
+  --muted: #8b949e;
+  --accent: #00e5ff;
+  --accent-dark: #001014;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.app {
+  width: 100%;
+  max-width: 380px;
+  padding: 16px;
+}
+
+.header {
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.calculator {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.display {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  text-align: right;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.history {
+  min-height: 22px;
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result {
+  font-size: 2.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+  word-break: break-all;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  height: 60px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--key);
+  color: var(--fg);
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.06s ease, background-color 0.15s ease;
+  user-select: none;
+}
+
+.key:hover {
+  background: var(--key-hover);
+}
+
+.key:active {
+  transform: scale(0.96);
+}
+
+.key-fn {
+  background: var(--key-fn);
+  color: var(--accent);
+}
+
+.key-op {
+  background: rgba(0, 229, 255, 0.14);
+  border-color: rgba(0, 229, 255, 0.3);
+  color: var(--accent);
+  font-size: 1.4rem;
+}
+
+.key-op.active {
+  background: var(--accent);
+  color: var(--accent-dark);
+}
+
+.key-eq {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  font-size: 1.4rem;
+}
+
+.key-eq:hover {
+  background: #33ebff;
+}
